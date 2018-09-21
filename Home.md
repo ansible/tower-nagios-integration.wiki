@@ -118,7 +118,5 @@ define service {
 **Note:** in this case, `<fqdn>` can be either the host itself, or a totally different host, as long as it exists in the inventory.
 
 #### Useful variations
-* Run against the host itself.
-By adding `--limit '$HOSTADDRESS$'` to the command definition, the job will run only against the host which called the handler.
-* Run in WARNING state
-By default, the script only runs when the alert is in CRITICAL or UNKNOWN state. Adding `--warning` to the command definition will allow it to trigger during a WARNING state.
+* Run against the host itself -- By adding `--limit '$HOSTADDRESS$'` to the command definition, the job will run only against the host which called the handler.
+* Run in WARNING state -- By default, the script only runs when the alert is in CRITICAL or UNKNOWN state. Adding `--warning` to the command definition will allow it to trigger during a WARNING state.
