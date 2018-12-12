@@ -60,26 +60,28 @@ It's important to know all the available command line options, because you will 
 usage: tower_handler.py [-h] --template TEMPLATE --inventory INVENTORY
                         [--playbook PLAYBOOK] [--extra_vars EXTRA_VARS]
                         [--limit LIMIT] [--state STATE] [--attempt ATTEMPT]
-                        [--downtime DOWNTIME] [--service SERVICE]
+                        [--downtime DOWNTIME] [--host_downtime DOWNTIME]
+                        [--service SERVICE]
                         [--hostname HOSTNAME] [--warning]
 
 optional arguments:
-  -h, --help            show this help message and exit
-  --template TEMPLATE   Job template (number or name)
+  -h, --help               show this help message and exit
+  --template TEMPLATE      Job template (number or name)
   --inventory INVENTORY
-                        Inventory (number or name)
-  --playbook PLAYBOOK   Playbook to run (yaml file inside template)
+                           Inventory (number or name)
+  --playbook PLAYBOOK      Playbook to run (yaml file inside template)
   --extra_vars EXTRA_VARS
-                        Extra variables (JSON)
-  --limit LIMIT         Limit run to these hosts (group name, or comma
-                        separated hosts)
-  --state STATE         Nagios check state
-  --attempt ATTEMPT     Nagios check attempt
-  --downtime DOWNTIME   Nagios downtime check
-  --service SERVICE     Nagios alerting service
-  --hostname HOSTNAME   Nagios alerting hostname
-  --warning             Trigger on WARNING (otherwise just CRITICAL and
-                        UNKNOWN)
+                           Extra variables (JSON)
+  --limit LIMIT            Limit run to these hosts (group name, or comma
+                           separated hosts)
+  --state STATE            Nagios check state
+  --attempt ATTEMPT        Nagios check attempt
+  --downtime DOWNTIME      Nagios service downtime check
+  --host_downtime DOWNTIME Nagios host downtime check
+  --service SERVICE        Nagios alerting service
+  --hostname HOSTNAME      Nagios alerting hostname
+  --warning                Trigger on WARNING (otherwise just CRITICAL and
+                           UNKNOWN)
 ```
 
 ### Nagios configuration
@@ -92,7 +94,7 @@ This will trigger the job run against all the hosts on the specified inventory.
 define command {
     command_name        tower-handler-min
     # when playbook does not require extra_vars, and you want to run on full inventory
-    command_line        $HANDLERS$/tower_handler.py --state '$SERVICESTATE$' --attempt '$SERVICEATTEMPT$' --downtime '$SERVICEDOWNTIME$' --service '$SERVICEDESC$' --hostname '$HOSTADDRESS$' --template '$ARG1$' --inventory '$ARG2$'
+    command_line        $HANDLERS$/tower_handler.py --state '$SERVICESTATE$' --attempt '$SERVICEATTEMPT$' --downtime '$SERVICEDOWNTIME$' --host_downtime '$HOSTDOWNTIME$' --service '$SERVICEDESC$' --hostname '$HOSTADDRESS$' --template '$ARG1$' --inventory '$ARG2$'
 }
 /etc/nagios/hosts.d/server01.example.com.cfg
 define service {
@@ -110,7 +112,7 @@ This allows the use of all parameters during the handler call, which provides mo
 /etc/nagios/conf.d/eventhandlers.cfg
 define command {
     command_name        tower-handler-full
-    command_line        $HANDLERS$/tower_handler.py --state '$SERVICESTATE$' --attempt '$SERVICEATTEMPT$' --downtime '$SERVICEDOWNTIME$' --service '$SERVICEDESC$' --hostname '$HOSTADDRESS$' --template '$ARG1$' --inventory '$ARG2$' --extra_vars '$ARG3$' --limit '$ARG4$'
+    command_line        $HANDLERS$/tower_handler.py --state '$SERVICESTATE$' --attempt '$SERVICEATTEMPT$' --downtime '$SERVICEDOWNTIME$' --host_downtime '$HOSTDOWNTIME$' --service '$SERVICEDESC$' --hostname '$HOSTADDRESS$' --template '$ARG1$' --inventory '$ARG2$' --extra_vars '$ARG3$' --limit '$ARG4$'
 }
 /etc/nagios/hosts.d/server01.example.com.cfg
 define service {
